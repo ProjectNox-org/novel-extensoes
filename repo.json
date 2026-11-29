@@ -4,6 +4,29 @@
     "website": "https://projectnox-org.github.io",
     "catalogUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.dist/plugins.min.json",
     "pluginCount": 374,
-    "sourceCommit": "0e92c4a3e887d9784ab1cf6c1b110f5341ce8422"
+    "sourceCommit": "9fa36120b735c14e5f3774a14f0fa8ccdf3d7636",
+    "shortName": "Nox Novels",
+    "protobufUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/index.pb",
+    "protobufSchema": "projectnox.novels.catalog.v1",
+    "schemaVersion": "1.0.0"
+  },
+  "catalogs": {
+    "protobuf": {
+      "url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/index.pb",
+      "format": "gzip+protobuf",
+      "schema": "projectnox.novels.catalog.v1",
+      "version": "1.0.0",
+      "primary": true
+    },
+    "jsonMin": {
+      "url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.dist/plugins.min.json",
+      "format": "json",
+      "legacy": true
+    },
+    "json": {
+      "url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.dist/plugins.json",
+      "format": "json",
+      "legacy": true
+    }
   }
 }
