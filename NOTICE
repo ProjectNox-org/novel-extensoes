@@ -1,0 +1,13 @@
+Project Nox · Extensões de Novels (Distribuição)
+Copyright (c) 2021 Rajarshee Chatterjee
+Copyright (c) LNReader Contributors
+Copyright (c) 2026 Project Nox Contributors & Awerkori
+
+Este repositório publica os artefatos compilados (.js, .dist/plugins.json,
+.dist/plugins.min.json, public/static/ e total.svg) compilados a partir de
+ProjectNox-org/novel-fonte-extensoes, derivado de LNReader/lnreader-plugins.
+
+Todos os plugins, scripts compilados e contribuições do Project Nox permanecem
+distribuídos sob os termos da Licença MIT preservada no arquivo LICENSE,
+mantendo-se intactos os créditos originais de Rajarshee Chatterjee e dos
+contribuidores do projeto LNReader.
