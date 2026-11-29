@@ -18,34 +18,30 @@
 
 ## Como instalar
 
-### JSON — compatibilidade com LNReader
+### Instalação manual (copiar e colar)
 
-Para adicionar o catálogo ao **LNReader** atual, utilize a instalação manual copiando o endereço JSON oficial:
-
-1. Abra o **LNReader** no seu dispositivo Android.
-2. Acesse **Configurações** → **Repositórios** *(em inglês: **Settings** → **Repos**; dependendo da versão do aplicativo, também pode estar acessível pela aba **Plugins** → **Adicionar repositório**)*.
-3. Toque em **Adicionar repositório** (ou `+`) e cole o endereço abaixo:
-
-```text
-https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.dist/plugins.min.json
-```
-
-4. Confirme, atualize a lista de fontes e toque em **Instalar** apenas nos plugins que você deseja utilizar. Eles passarão a aparecer na aba **Navegar** (*Browse*).
-
-### Protobuf — formato principal do Project Nox
-
-Para clientes e ferramentas compatíveis com o esquema binário **`projectnox.novels.catalog.v1`**, o catálogo principal em Protobuf (compactado em gzip, sempre gerado em paridade com o JSON) está disponível em:
+1. Abra o **LNReader** (ou cliente compatível) no seu dispositivo Android.
+2. Acesse **Configurações** → **Repositórios** *(em inglês: **Settings** → **Repos**; dependendo da versão do aplicativo, também pode aparecer na aba **Plugins** → **Adicionar repositório**)*.
+3. Toque em **Adicionar repositório** (ou `+`) e cole o endereço **Protobuf** abaixo (formato principal do Project Nox, com esquema próprio `projectnox.novels.catalog.v1` compactado em gzip — **não é compatível** com os esquemas Protobuf de **Mihon** ou **Aniyomi**):
 
 ```text
 https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/index.pb
 ```
 
-> **Observação:** O aplicativo LNReader oficial utiliza atualmente o catálogo em JSON (`.dist/plugins.min.json`). Mantenha a URL JSON acima no LNReader até que haja suporte nativo explícito ao formato Protobuf do Project Nox.
+4. Confirme, atualize a lista de fontes e toque em **Instalar** apenas nos plugins que você deseja utilizar. Eles passarão a aparecer na aba **Navegar** (*Browse*).
+
+> **Aviso para usuários do LNReader oficial:** o aplicativo **LNReader** oficial ainda não oferece suporte ao formato Protobuf (`projectnox.novels.catalog.v1`) e **atualmente exige a URL JSON** (`.dist/plugins.min.json`). Se você utiliza o LNReader oficial ou outro cliente sem suporte a `index.pb`, abra a seção abaixo e copie a URL JSON.
 
 <details>
-<summary>Alternativa: endereço do manifesto JSON não minificado (<code>plugins.json</code>)</summary>
+<summary>Seu aplicativo não aceita <code>index.pb</code>? Use a alternativa em JSON (<code>.dist/plugins.min.json</code>)</summary>
 
-Caso queira inspecionar ou utilizar a versão não minificada do mesmo catálogo em clientes compatíveis, cole a URL abaixo:
+Para o **LNReader oficial** e aplicativos que exigem catálogo em JSON, copie e utilize o endereço minificado abaixo no campo **Adicionar repositório**:
+
+```text
+https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.dist/plugins.min.json
+```
+
+Caso precise inspecionar ou utilizar o **manifesto JSON não minificado** ([`.dist/plugins.json`](https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.dist/plugins.json)), também mantido em paridade neste catálogo, copie a URL abaixo:
 
 ```text
 https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.dist/plugins.json
