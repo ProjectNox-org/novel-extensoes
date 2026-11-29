@@ -3,6 +3,7 @@
     "name": "Project Nox · Extensões de Novels",
     "website": "https://projectnox-org.github.io",
     "catalogUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.dist/plugins.min.json",
-    "pluginCount": 374
+    "pluginCount": 374,
+    "sourceCommit": "0e92c4a3e887d9784ab1cf6c1b110f5341ce8422"
   }
 }
