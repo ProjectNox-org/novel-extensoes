@@ -1,13 +1,53 @@
 Project Nox · Extensões de Novels (Distribuição)
 Copyright (c) 2021 Rajarshee Chatterjee
 Copyright (c) LNReader Contributors
+Copyright (c) 2016, Wouter Rutgers (FuzzySearch compilado em relibrary.js)
 Copyright (c) 2026 Project Nox Contributors & Awerkori
 
-Este repositório publica os artefatos compilados (.js, .dist/plugins.json,
-.dist/plugins.min.json, public/static/ e total.svg) compilados a partir de
-ProjectNox-org/novel-fonte-extensoes, derivado de LNReader/lnreader-plugins.
+SPDX-License-Identifier: AGPL-3.0-only AND MIT
 
-Todos os plugins, scripts compilados e contribuições do Project Nox permanecem
-distribuídos sob os termos da Licença MIT preservada no arquivo LICENSE,
-mantendo-se intactos os créditos originais de Rajarshee Chatterjee e dos
-contribuidores do projeto LNReader.
+================================================================================
+1. LICENCIAMENTO DOS ARTEFATOS COMPILADOS E CÓDIGO-FONTE (AGPLv3 SEÇÃO 6)
+================================================================================
+Este repositório publica o catálogo compilado (.dist/plugins.json,
+.dist/plugins.min.json), módulos JavaScript (.js/src/plugins/**), ativos
+estáticos (public/static/**), repo.json e total.svg para uso no LNReader.
+
+a) Código-fonte Correspondente (Corresponding Source):
+   Em conformidade com a Seção 6 da GNU Affero General Public License v3.0
+   (AGPL-3.0-only), o código-fonte TypeScript completo, templates multi-fonte e
+   scripts de compilação encontram-se disponíveis em:
+   https://github.com/ProjectNox-org/novel-fonte-extensoes
+
+b) Preservação de Avisos MIT e ISC em Artefatos Minificados:
+   Durante a compilação para JavaScript com minificação (Terser), comentários
+   inline presentes nos arquivos .ts originais podem ser suprimidos nos
+   arquivos .js gerados (incluindo o aviso ISC de Wouter Rutgers em relibrary).
+   Para cumprimento integral das condições das licenças MIT e ISC, todos os
+   textos de licença e avisos de copyright originais são preservados
+   expressamente neste arquivo NOTICE e no diretório LICENSES/ (LICENSES/MIT.txt
+   e LICENSES/ISC.txt) de ambos os repositórios.
+
+c) Regime Jurídico do Trabalho Combinado e Componentes Herdados:
+   - Contribuições originais do Project Nox (automação de publicação, documentação
+     e eventuais modificações/plugins próprios) e o catálogo combinado como um
+     todo são distribuídos sob GNU Affero General Public License v3.0 only
+     (AGPL-3.0-only, arquivo LICENSE).
+   - Componentes herdados diretamente de LNReader/lnreader-plugins sem autoria
+     do Project Nox mantêm integralmente seus copyrights e permissões originais
+     sob a Licença MIT (LICENSES/MIT.txt).
+   - A compatibilidade unidirecional MIT/ISC → AGPL-3.0-only (conforme FSF:
+     https://www.gnu.org/licenses/license-compatibility.html) não transfere ao
+     Project Nox titularidade sobre código de terceiros nem revoga direitos MIT
+     dos componentes originais do LNReader.
+
+================================================================================
+2. GRATUIDADE, REDE E MARCA (AGPLv3 SEÇÕES 13 E 7(e))
+================================================================================
+- Distribuição 100% gratuita pela organização ProjectNox-org.
+- Interação Remota de Rede (Seção 13): quem operar versão modificada coberta
+  pela AGPL-3.0-only em rede com interação de usuários deve oferecer acesso ao
+  Código-Fonte Correspondente.
+- Proteção de Marca (Seção 7(e)): os nomes "Project Nox", "Awerkori",
+  "LNReader" e marcas de terceiros identificam seus respectivos projetos e não
+  implicam endosso oficial. O Project Nox não hospeda conteúdo literário.
