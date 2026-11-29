@@ -4,7 +4,11 @@ Copyright (c) LNReader Contributors
 Copyright (c) 2016, Wouter Rutgers (FuzzySearch compilado em relibrary.js)
 Copyright (c) 2026 Project Nox Contributors & Awerkori
 
-SPDX-License-Identifier: AGPL-3.0-only AND MIT
+SPDX-License-Identifier: (AGPL-3.0-only AND MIT AND ISC)
+Nota SPDX: o operador conjuntivo `AND` reflete a coexistência de termos por
+escopo de autoria no catálogo distribuído — `AGPL-3.0-only` para contribuições
+originais do Project Nox e o trabalho combinado; `MIT` para plugins herdados do
+LNReader; `ISC` para FuzzySearch compilado em `relibrary.js`.
 
 ================================================================================
 1. LICENCIAMENTO DOS ARTEFATOS COMPILADOS E CÓDIGO-FONTE (AGPLv3 SEÇÃO 6)
