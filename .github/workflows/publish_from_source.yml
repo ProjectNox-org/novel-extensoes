@@ -52,11 +52,11 @@ jobs:
           echo "RECORDED_SOURCE_SHA=${RECORDED_SHA:-NONE}"
           echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
 
-          if [ "$SOURCE_SHA" = "$RECORDED_SHA" ] && [ "$FORCE_REBUILD" != "true" ]; then
-            echo "Catalog is already built from latest source commit ($SOURCE_SHA)."
+          if [ "$SOURCE_SHA" = "$RECORDED_SHA" ] && [ -f dist-repo/index.pb ] && [ "$FORCE_REBUILD" != "true" ]; then
+            echo "Catalog (Protobuf + JSON) is already built from latest source commit ($SOURCE_SHA)."
             echo "needs_build=false" >> "$GITHUB_OUTPUT"
           else
-            echo "Source updates detected (or force_rebuild=true). Proceeding with build."
+            echo "Source updates or missing Protobuf artifact detected (or force_rebuild=true). Proceeding with build."
             echo "needs_build=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -82,15 +82,19 @@ jobs:
           npm ci --omit=dev --ignore-scripts
           npm run build:full
           node ./scripts/copy-legacy-plugin-path.js
+          python3 -m venv "$RUNNER_TEMP/nox-publish-venv"
+          "$RUNNER_TEMP/nox-publish-venv/bin/python" -m pip install -q --require-hashes --only-binary=:all: --requirement .github/scripts/requirements-publish.txt
+          "$RUNNER_TEMP/nox-publish-venv/bin/python" .github/scripts/test_publish_protobuf.py
           python3 .github/scripts/check-consistency.py --validate-catalog
 
-      - name: Publish updated catalog using GITHUB_TOKEN
+      - name: Publish updated catalog (Protobuf + JSON) using GITHUB_TOKEN
         if: steps.check.outputs.needs_build == 'true'
         working-directory: src-repo
         env:
           DIST_BRANCH: repo
           PUSH_DIST: 'true'
           SOURCE_SHA: ${{ steps.check.outputs.source_sha }}
+          NOX_PUBLISH_PYTHON: ${{ runner.temp }}/nox-publish-venv/bin/python
         run: |
           git -C "$GITHUB_WORKSPACE/dist-repo" config user.name "github-actions[bot]"
           git -C "$GITHUB_WORKSPACE/dist-repo" config user.email "41898282+github-actions[bot]@users.noreply.github.com"

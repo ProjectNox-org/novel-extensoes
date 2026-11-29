@@ -18,11 +18,13 @@
 
 ## Como instalar
 
-Para adicionar o catálogo ao **LNReader**, utilize a instalação manual copiando o endereço do repositório:
+### JSON — compatibilidade com LNReader
+
+Para adicionar o catálogo ao **LNReader** atual, utilize a instalação manual copiando o endereço JSON oficial:
 
 1. Abra o **LNReader** no seu dispositivo Android.
 2. Acesse **Configurações** → **Repositórios** *(em inglês: **Settings** → **Repos**; dependendo da versão do aplicativo, também pode estar acessível pela aba **Plugins** → **Adicionar repositório**)*.
-3. Toque em **Adicionar repositório** (ou `+`) e cole o endereço oficial abaixo:
+3. Toque em **Adicionar repositório** (ou `+`) e cole o endereço abaixo:
 
 ```text
 https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.dist/plugins.min.json
@@ -30,8 +32,18 @@ https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.dist/plug
 
 4. Confirme, atualize a lista de fontes e toque em **Instalar** apenas nos plugins que você deseja utilizar. Eles passarão a aparecer na aba **Navegar** (*Browse*).
 
+### Protobuf — formato principal do Project Nox
+
+Para clientes e ferramentas compatíveis com o esquema binário **`projectnox.novels.catalog.v1`**, o catálogo principal em Protobuf (compactado em gzip, sempre gerado em paridade com o JSON) está disponível em:
+
+```text
+https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/index.pb
+```
+
+> **Observação:** O aplicativo LNReader oficial utiliza atualmente o catálogo em JSON (`.dist/plugins.min.json`). Mantenha a URL JSON acima no LNReader até que haja suporte nativo explícito ao formato Protobuf do Project Nox.
+
 <details>
-<summary>Alternativa: endereço do manifesto não minificado (<code>plugins.json</code>)</summary>
+<summary>Alternativa: endereço do manifesto JSON não minificado (<code>plugins.json</code>)</summary>
 
 Caso queira inspecionar ou utilizar a versão não minificada do mesmo catálogo em clientes compatíveis, cole a URL abaixo:
 
@@ -72,8 +84,8 @@ Encontrou um plugin de novel que parou de funcionar, capítulos que não carrega
 ## Informações técnicas
 
 - **Desenvolvimento e código-fonte:** todo o código em **TypeScript**, templates multi-fonte e scripts de build residem exclusivamente em [**`ProjectNox-org/novel-fonte-extensoes`**](https://github.com/ProjectNox-org/novel-fonte-extensoes). Este repositório (`novel-extensoes`) mantém apenas os artefatos finais de distribuição.
-- **Estrutura publicada na branch `repo`:** manifestos [`.dist/plugins.min.json`](https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.dist/plugins.min.json) e [`.dist/plugins.json`](https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.dist/plugins.json), scripts JavaScript compilados em `.js/`, ícones em `public/static/`, contador em `total.svg` e metadados em `repo.json`.
-- **Sincronização e entrega contínua:** atualizações compatíveis de [`LNReader/lnreader-plugins`](https://github.com/LNReader/lnreader-plugins) são sincronizadas automaticamente para `novel-fonte-extensoes` preservando ajustes do Project Nox, compiladas em TypeScript para JavaScript e publicadas nesta branch `repo` pelo fluxo automatizado do repositório.
+- **Estrutura publicada na branch `repo`:** catálogo binário principal [`index.pb`](https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/index.pb) (Protobuf v1 `projectnox.novels.catalog.v1` em gzip), manifestos legados em paridade integral [`.dist/plugins.min.json`](https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.dist/plugins.min.json) e [`.dist/plugins.json`](https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.dist/plugins.json), scripts JavaScript compilados em `.js/`, ícones em `public/static/`, contador em `total.svg` e metadados em [`repo.json`](https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/repo.json).
+- **Sincronização e entrega contínua:** atualizações compatíveis de [`LNReader/lnreader-plugins`](https://github.com/LNReader/lnreader-plugins) são sincronizadas automaticamente para `novel-fonte-extensoes` preservando ajustes do Project Nox, compiladas em TypeScript para JavaScript e publicadas nesta branch `repo` simultaneamente em Protobuf (`index.pb`) e JSON com validação estrita de paridade.
 
 ## Projetos relacionados
 
