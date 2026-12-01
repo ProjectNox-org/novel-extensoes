@@ -10,6 +10,15 @@ on:
         required: false
         type: boolean
         default: false
+      trigger_source:
+        description: 'Origem do disparo (manual, heartbeat, watchdog)'
+        required: false
+        default: 'manual'
+        type: choice
+        options:
+          - manual
+          - heartbeat
+          - watchdog
 
 concurrency:
   group: publish-novel-extensoes-repo
@@ -24,12 +33,37 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
+      actions: write
     env:
+      GH_TOKEN: ${{ github.token }}
       PYTHONDONTWRITEBYTECODE: '1'
       USER_CONTENT_BASE: https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo
       BRANCH: repo
     steps:
+      - name: Watchdog guard (anti-duplication)
+        id: guard
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          TRIGGER_SOURCE: ${{ github.event.inputs.trigger_source || 'manual' }}
+          CURRENT_RUN_ID: ${{ github.run_id }}
+        run: |
+          if [ "$EVENT_NAME" != "schedule" ] && [ "$TRIGGER_SOURCE" != "heartbeat" ] && [ "$TRIGGER_SOURCE" != "watchdog" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            echo "GUARD_MODE=manual"
+            exit 0
+          fi
+          ACTIVE=$(gh run list --workflow publish_from_source.yml --json databaseId,status -L 20 \
+            | jq --arg cur "$CURRENT_RUN_ID" '[.[] | select((.databaseId|tostring) != $cur and (.status == "queued" or .status == "in_progress" or .status == "waiting" or .status == "requested" or .status == "pending"))] | length')
+          if [ "${ACTIVE:-0}" -gt 0 ]; then
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+            echo "GUARD_RESULT=SKIPPED_ALREADY_ACTIVE (active=$ACTIVE)"
+          else
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            echo "GUARD_RESULT=PROCEED"
+          fi
+
       - name: Checkout novel-extensoes (repo)
+        if: steps.guard.outputs.should_run == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: repo
@@ -37,6 +71,7 @@ jobs:
           persist-credentials: true
 
       - name: Check source repository updates
+        if: steps.guard.outputs.should_run == 'true'
         id: check
         env:
           FORCE_REBUILD: ${{ github.event.inputs.force_rebuild || 'false' }}
@@ -101,3 +136,25 @@ jobs:
 
           export DIST_REPO_DIR="$GITHUB_WORKSPACE/dist-repo"
           node .github/scripts/publish_dist.mjs
+
+      - name: Trigger next check (continuous self-healing heartbeat)
+        if: always() && !cancelled() && steps.guard.outputs.should_run == 'true'
+        env:
+          NEEDS_BUILD: ${{ steps.check.outputs.needs_build || 'false' }}
+          CURRENT_RUN_ID: ${{ github.run_id }}
+        run: |
+          if [ "$NEEDS_BUILD" = "true" ]; then
+            SLEEP_SEC=120
+          else
+            SLEEP_SEC=840
+          fi
+          echo "Sleeping ${SLEEP_SEC}s before next publish heartbeat..."
+          sleep "$SLEEP_SEC"
+          ACTIVE=$(gh run list --workflow publish_from_source.yml --json databaseId,status -L 20 \
+            | jq --arg cur "$CURRENT_RUN_ID" '[.[] | select((.databaseId|tostring) != $cur and (.status == "queued" or .status == "in_progress" or .status == "waiting" or .status == "requested" or .status == "pending"))] | length')
+          if [ "${ACTIVE:-0}" -gt 0 ]; then
+            echo "HEARTBEAT_RESULT=SKIPPED_ALREADY_ACTIVE (active=$ACTIVE)"
+            exit 0
+          fi
+          gh workflow run publish_from_source.yml --ref repo -f trigger_source=heartbeat
+          echo "HEARTBEAT_RESULT=DISPATCHED"
