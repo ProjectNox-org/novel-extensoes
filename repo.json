@@ -1,11 +1,12 @@
 {
   "meta": {
-    "name": "Project Nox · Extensões de Novels",
+    "name": "Project Nox Novel",
     "website": "https://projectnox-org.github.io",
+    "discord": "https://discord.com/invite/qNAMYUEmGj",
     "catalogUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.dist/plugins.min.json",
     "pluginCount": 374,
     "sourceCommit": "1e248097a6fdf7d613ff3c38d611c07048e52ae5",
-    "shortName": "Nox Novels",
+    "shortName": "Nox Novel",
     "protobufUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/index.pb",
     "protobufSchema": "projectnox.novels.catalog.v1",
     "schemaVersion": "1.0.0"
