@@ -4,7 +4,7 @@
     "website": "https://projectnox-org.github.io",
     "catalogUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.dist/plugins.min.json",
     "pluginCount": 374,
-    "sourceCommit": "9fa36120b735c14e5f3774a14f0fa8ccdf3d7636",
+    "sourceCommit": "8bf30698321ec605bed9a7b939ea01b900fcf95f",
     "shortName": "Nox Novels",
     "protobufUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/index.pb",
     "protobufSchema": "projectnox.novels.catalog.v1",
