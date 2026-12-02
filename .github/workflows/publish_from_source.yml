@@ -36,6 +36,7 @@ jobs:
       actions: write
     env:
       GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
       PYTHONDONTWRITEBYTECODE: '1'
       USER_CONTENT_BASE: https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo
       BRANCH: repo
@@ -46,21 +47,77 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           TRIGGER_SOURCE: ${{ github.event.inputs.trigger_source || 'manual' }}
           CURRENT_RUN_ID: ${{ github.run_id }}
+          TARGET_REPO: ${{ github.repository }}
         run: |
+          set -euo pipefail
           if [ "$EVENT_NAME" != "schedule" ] && [ "$TRIGGER_SOURCE" != "heartbeat" ] && [ "$TRIGGER_SOURCE" != "watchdog" ]; then
             echo "should_run=true" >> "$GITHUB_OUTPUT"
             echo "GUARD_MODE=manual"
             exit 0
           fi
-          ACTIVE=$(gh run list --workflow publish_from_source.yml --json databaseId,status -L 20 \
-            | jq --arg cur "$CURRENT_RUN_ID" '[.[] | select((.databaseId|tostring) != $cur and (.status == "queued" or .status == "in_progress" or .status == "waiting" or .status == "requested" or .status == "pending"))] | length')
-          if [ "${ACTIVE:-0}" -gt 0 ]; then
-            echo "should_run=false" >> "$GITHUB_OUTPUT"
-            echo "GUARD_RESULT=SKIPPED_ALREADY_ACTIVE (active=$ACTIVE)"
-          else
-            echo "should_run=true" >> "$GITHUB_OUTPUT"
-            echo "GUARD_RESULT=PROCEED"
-          fi
+
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          import sys
+          import time
+
+          repo = os.environ["TARGET_REPO"]
+          current_id = str(os.environ["CURRENT_RUN_ID"])
+          out_path = os.environ["GITHUB_OUTPUT"]
+          active_statuses = {"queued", "in_progress", "waiting", "requested", "pending"}
+
+          def write_out(k: str, v: str) -> None:
+              with open(out_path, "a", encoding="utf-8") as f:
+                  f.write(f"{k}={v}\n")
+
+          def is_auth_error(msg: str) -> bool:
+              m = msg.lower()
+              return ("rate limit" not in m) and any(
+                  x in m for x in ("401", "bad credentials", "requires authentication", "authentication failed")
+              )
+
+          last_err = ""
+          for attempt in range(1, 4):
+              res = subprocess.run(
+                  [
+                      "gh", "run", "list",
+                      "-R", repo,
+                      "--workflow", "publish_from_source.yml",
+                      "--json", "databaseId,status",
+                      "-L", "20",
+                  ],
+                  capture_output=True,
+                  text=True,
+                  check=False,
+              )
+              if res.returncode == 0:
+                  runs = json.loads(res.stdout or "[]")
+                  active = [
+                      r for r in runs
+                      if str(r.get("databaseId")) != current_id
+                      and str(r.get("status", "")).lower() in active_statuses
+                  ]
+                  if active:
+                      write_out("should_run", "false")
+                      print(f"GUARD_RESULT=SKIPPED_ALREADY_ACTIVE (active={len(active)})")
+                  else:
+                      write_out("should_run", "true")
+                      print("GUARD_RESULT=PROCEED")
+                  sys.exit(0)
+
+              last_err = (res.stderr or res.stdout or f"exit code {res.returncode}").strip()
+              print(f"Watchdog guard query attempt {attempt}/3 failed: {last_err}", file=sys.stderr)
+              if is_auth_error(last_err):
+                  break
+              if attempt < 3:
+                  time.sleep(2 ** attempt)
+
+          write_out("should_run", "false")
+          print(f"::error::Watchdog guard failed-closed after retries: {last_err}", file=sys.stderr)
+          sys.exit(1)
+          PY
 
       - name: Checkout novel-extensoes (repo)
         if: steps.guard.outputs.should_run == 'true'
@@ -76,7 +133,15 @@ jobs:
         env:
           FORCE_REBUILD: ${{ github.event.inputs.force_rebuild || 'false' }}
         run: |
-          SOURCE_SHA=$(git ls-remote https://github.com/ProjectNox-org/novel-fonte-extensoes.git refs/heads/main | awk '{print $1}')
+          set -euo pipefail
+          SOURCE_SHA=""
+          for attempt in 1 2 3; do
+            if SOURCE_SHA=$(git ls-remote https://github.com/ProjectNox-org/novel-fonte-extensoes.git refs/heads/main | awk '{print $1}') && [ -n "$SOURCE_SHA" ]; then
+              break
+            fi
+            echo "git ls-remote attempt $attempt/3 failed; retrying..." >&2
+            sleep $((attempt * 2))
+          done
           if [ -z "$SOURCE_SHA" ]; then
             echo "::error::Failed to resolve main HEAD from ProjectNox-org/novel-fonte-extensoes."
             exit 1
@@ -142,7 +207,9 @@ jobs:
         env:
           NEEDS_BUILD: ${{ steps.check.outputs.needs_build || 'false' }}
           CURRENT_RUN_ID: ${{ github.run_id }}
+          TARGET_REPO: ${{ github.repository }}
         run: |
+          set -euo pipefail
           if [ "$NEEDS_BUILD" = "true" ]; then
             SLEEP_SEC=120
           else
@@ -150,11 +217,85 @@ jobs:
           fi
           echo "Sleeping ${SLEEP_SEC}s before next publish heartbeat..."
           sleep "$SLEEP_SEC"
-          ACTIVE=$(gh run list --workflow publish_from_source.yml --json databaseId,status -L 20 \
-            | jq --arg cur "$CURRENT_RUN_ID" '[.[] | select((.databaseId|tostring) != $cur and (.status == "queued" or .status == "in_progress" or .status == "waiting" or .status == "requested" or .status == "pending"))] | length')
-          if [ "${ACTIVE:-0}" -gt 0 ]; then
-            echo "HEARTBEAT_RESULT=SKIPPED_ALREADY_ACTIVE (active=$ACTIVE)"
-            exit 0
-          fi
-          gh workflow run publish_from_source.yml --ref repo -f trigger_source=heartbeat
-          echo "HEARTBEAT_RESULT=DISPATCHED"
+
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          import sys
+          import time
+
+          repo = os.environ["TARGET_REPO"]
+          current_id = str(os.environ["CURRENT_RUN_ID"])
+          active_statuses = {"queued", "in_progress", "waiting", "requested", "pending"}
+
+          def is_auth_error(msg: str) -> bool:
+              m = msg.lower()
+              return ("rate limit" not in m) and any(
+                  x in m for x in ("401", "bad credentials", "requires authentication", "authentication failed")
+              )
+
+          last_err = ""
+          active_runs = None
+          for attempt in range(1, 4):
+              res = subprocess.run(
+                  [
+                      "gh", "run", "list",
+                      "-R", repo,
+                      "--workflow", "publish_from_source.yml",
+                      "--json", "databaseId,status",
+                      "-L", "20",
+                  ],
+                  capture_output=True,
+                  text=True,
+                  check=False,
+              )
+              if res.returncode == 0:
+                  runs = json.loads(res.stdout or "[]")
+                  active_runs = [
+                      r for r in runs
+                      if str(r.get("databaseId")) != current_id
+                      and str(r.get("status", "")).lower() in active_statuses
+                  ]
+                  break
+              last_err = (res.stderr or res.stdout or f"exit code {res.returncode}").strip()
+              print(f"Heartbeat active-run query attempt {attempt}/3 failed: {last_err}", file=sys.stderr)
+              if is_auth_error(last_err):
+                  sys.exit(1)
+              if attempt < 3:
+                  time.sleep(2 ** attempt)
+
+          if active_runs is None:
+              print(f"::error::Heartbeat failed to query active runs after retries: {last_err}", file=sys.stderr)
+              sys.exit(1)
+
+          if active_runs:
+              print(f"HEARTBEAT_RESULT=SKIPPED_ALREADY_ACTIVE (active={len(active_runs)})")
+              sys.exit(0)
+
+          dispatch_err = ""
+          for attempt in range(1, 4):
+              res = subprocess.run(
+                  [
+                      "gh", "workflow", "run", "publish_from_source.yml",
+                      "-R", repo,
+                      "--ref", "repo",
+                      "-f", "trigger_source=heartbeat",
+                  ],
+                  capture_output=True,
+                  text=True,
+                  check=False,
+              )
+              if res.returncode == 0:
+                  print("HEARTBEAT_RESULT=DISPATCHED")
+                  sys.exit(0)
+              dispatch_err = (res.stderr or res.stdout or f"exit code {res.returncode}").strip()
+              print(f"Heartbeat dispatch attempt {attempt}/3 failed: {dispatch_err}", file=sys.stderr)
+              if is_auth_error(dispatch_err):
+                  sys.exit(1)
+              if attempt < 3:
+                  time.sleep(2 ** attempt)
+
+          print(f"::error::Heartbeat dispatch failed after retries: {dispatch_err}", file=sys.stderr)
+          sys.exit(1)
+          PY
