@@ -310,7 +310,7 @@
 		"name": "Archive Of Our Own",
 		"site": "https://archiveofourown.org/",
 		"lang": "English",
-		"version": "1.1.0",
+		"version": "1.2.0",
 		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/ao3.js",
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/ao3/icon.png"
 	},
@@ -432,6 +432,15 @@
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/borntobenovel/icon.png"
 	},
 	{
+		"id": "botitranslation",
+		"name": "Boti Translation",
+		"site": "https://www.botitranslation.com/",
+		"lang": "English",
+		"version": "1.0.0",
+		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/botitranslation.js",
+		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/botitranslation/icon.png"
+	},
+	{
 		"id": "boxnovel",
 		"name": "BoxNovel",
 		"site": "https://novelnice.com/",
@@ -439,6 +448,15 @@
 		"version": "2.4.1",
 		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/BoxNovel[madara].js",
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/multisrc/madara/boxnovel/icon.png"
+	},
+	{
+		"id": "brightnovels",
+		"name": "Bright Novels",
+		"site": "https://brightnovels.com/",
+		"lang": "English",
+		"version": "1.0.0",
+		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/brightnovels.js",
+		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/brightnovels/icon.png"
 	},
 	{
 		"id": "bronstl",
@@ -540,6 +558,15 @@
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/crimsonscrolls/icon.png"
 	},
 	{
+		"id": "curspe",
+		"name": "Curspe",
+		"site": "https://curspe.com/",
+		"lang": "English",
+		"version": "1.0.0",
+		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/curspe.js",
+		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/curspe/icon.png"
+	},
+	{
 		"id": "daoistquest",
 		"name": "Daoist Quest",
 		"site": "https://daoist.quest",
@@ -610,6 +637,15 @@
 		"version": "1.1.13",
 		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/DobyNovels[lightnovelwp].js",
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/multisrc/lightnovelwp/dobynovels/icon.png"
+	},
+	{
+		"id": "dobytranslations",
+		"name": "Doby Translations",
+		"site": "https://dobytranslations.com/",
+		"lang": "English",
+		"version": "1.0.0",
+		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/dobytranslations.js",
+		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/dobytranslations/icon.png"
 	},
 	{
 		"id": "dragonholic",
@@ -1504,6 +1540,15 @@
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/novelito/icon.png"
 	},
 	{
+		"id": "novellunar",
+		"name": "Novellunar",
+		"site": "https://novellunar.com/",
+		"lang": "English",
+		"version": "1.0.0",
+		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/novellunar.js",
+		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/novellunar/icon.png"
+	},
+	{
 		"id": "novelmultiverse",
 		"name": "NovelMultiverse",
 		"site": "https://www.novelmultiverse.com/",
@@ -1565,6 +1610,15 @@
 		"version": "1.0.1",
 		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/novelrest.js",
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/novelrest/icon.png"
+	},
+	{
+		"id": "novelscroll",
+		"name": "NovelScroll",
+		"site": "https://novelscroll.com/",
+		"lang": "English",
+		"version": "1.0.0",
+		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/novelscroll.js",
+		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/novelscroll/icon.png"
 	},
 	{
 		"id": "novelshort",
@@ -1964,6 +2018,15 @@
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/multisrc/madara/tangerinearchive/icon.png"
 	},
 	{
+		"id": "taptotale",
+		"name": "TapToTale",
+		"site": "https://taptotale.com/",
+		"lang": "English",
+		"version": "1.0.0",
+		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/taptotale.js",
+		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/taptotale/icon.png"
+	},
+	{
 		"id": "taxingcorn117stranslations",
 		"name": "TaxingCorn117's Translations",
 		"site": "https://taxingcorn117stranslations.wordpress.com",
@@ -1980,6 +2043,15 @@
 		"version": "1.0.1",
 		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/tensurafan.js",
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/tensurafan/icon.png"
+	},
+	{
+		"id": "thesuniscold",
+		"name": "The Sun Is Cold",
+		"site": "https://thesuniscold.translatednovels.com/",
+		"lang": "English",
+		"version": "1.0.0",
+		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/thesuniscold.js",
+		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/thesuniscold/icon.png"
 	},
 	{
 		"id": "tinytranslation",
@@ -2117,6 +2189,15 @@
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/multisrc/webnovelworld/webnovelworld/icon.png"
 	},
 	{
+		"id": "weebsread",
+		"name": "WeebsRead",
+		"site": "https://www.weebsread.com/",
+		"lang": "English",
+		"version": "1.0.0",
+		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/weebsread.js",
+		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/weebsread/icon.png"
+	},
+	{
 		"id": "wetriedtls",
 		"name": "We Tried TLS",
 		"site": "https://wetriedtls.com",
@@ -2229,9 +2310,9 @@
 		"name": "WuxiaWorld.Site",
 		"site": "https://wuxiaworld.site/",
 		"lang": "English",
-		"version": "2.4.1",
-		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/WuxiaWorldSite[madara].js",
-		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/multisrc/madara/wuxiaworld.site/icon.png"
+		"version": "3.0.0",
+		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/wuxiaworldsite.js",
+		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/wuxiaworld.site/icon.png"
 	},
 	{
 		"id": "wwaraitai",
