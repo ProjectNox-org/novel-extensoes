@@ -468,6 +468,15 @@
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/bronstl/icon.png"
 	},
 	{
+		"id": "bunkobon",
+		"name": "Bunkobon",
+		"site": "https://bunkobon.moe",
+		"lang": "English",
+		"version": "1.0.1",
+		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/bunkobon.js",
+		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/bunkobon/icon.png"
+	},
+	{
 		"id": "cclawtranslations",
 		"name": "CClaw Translations",
 		"site": "https://cclawtranslations.home.blog",
