@@ -83,7 +83,6 @@ Embora o aplicativo LNReader suporte links externos no esquema `lnreader://`, o 
 Encontrou um plugin de novel que parou de funcionar, capítulos que não carregam ou quer solicitar uma nova fonte?
 
 - **Central de Pedidos ([`project-nox-requests`](https://github.com/ProjectNox-org/project-nox-requests)):** canal oficial do Project Nox para solicitar novas extensões e relatar problemas *(integração dos formulários para novels em andamento)*.
-- **Tracker ([Project Nox Tracker](https://projectnox-org.github.io/project-nox-tracker/)):** painel oficial para consultar e acompanhar o andamento das solicitações e correções *(integração do ecossistema de novels em andamento)*.
 
 ## Informações técnicas
 
@@ -96,7 +95,6 @@ Encontrou um plugin de novel que parou de funcionar, capítulos que não carrega
 - [**Project Nox · Código-fonte das Extensões de Novels**](https://github.com/ProjectNox-org/novel-fonte-extensoes) — Código em TypeScript, sincronização upstream e automação de compilação.
 - [**Project Nox · Extensões de Mangá**](https://github.com/ProjectNox-org/manga-extensoes) — Catálogo oficial de extensões de mangá para Mihon e aplicativos compatíveis.
 - [**Project Nox · Extensões de Anime**](https://github.com/ProjectNox-org/anime-extensoes) — Catálogo oficial de extensões de anime para Aniyomi, Anikku e aplicativos compatíveis.
-- [**Central Oficial do Project Nox**](https://projectnox-org.github.io/) — Portal oficial com informações, orientações e links da organização.
 - [**Organização Project Nox**](https://github.com/ProjectNox-org) — Todos os repositórios oficiais do Project Nox no GitHub.
 
 ## Créditos
