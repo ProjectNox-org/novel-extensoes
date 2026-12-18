@@ -16,14 +16,6 @@
   <img alt="Plugins disponíveis no catálogo" src="https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/total.svg" />
 </p>
 
-<p align="center">
-  <a href="https://livepix.gg/projectnox" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/badge/%E2%99%A1%20Apoiar%20o%20Project%20Nox-6D28D9?style=for-the-badge" alt="♡ Apoiar o Project Nox">
-  </a>
-  <br>
-  <sub>O Project Nox é mantido com o apoio da comunidade. Sua contribuição ajuda a custear nossa infraestrutura, apoiar a equipe e os colaboradores, e manter todo o ecossistema ativo, gratuito e sem anúncios.</sub>
-</p>
-
 ## Como instalar
 
 ### Instalação manual (copiar e colar)
