@@ -1198,6 +1198,15 @@
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/lnori/icon.png"
 	},
 	{
+		"id": "lotmreader",
+		"name": "Lord of the Mysteries",
+		"site": "https://beyonder.pages.dev",
+		"lang": "English",
+		"version": "1.0.0",
+		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/lotmreader.js",
+		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/lotmreader/icon.png"
+	},
+	{
 		"id": "lovelyblossoms",
 		"name": "Lovelyblossoms",
 		"site": "https://lovelyblossoms.com/",
