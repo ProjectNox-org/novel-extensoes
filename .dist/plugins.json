@@ -2742,7 +2742,7 @@
 		"name": "Anime Center BR",
 		"site": "https://animecenterbr.com",
 		"lang": "Português",
-		"version": "1.0.1",
+		"version": "1.0.2",
 		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/portuguese/animecenterbr.js",
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/pt-br/animecenterbr/icon.png"
 	},
@@ -2751,7 +2751,7 @@
 		"name": "BL Novels",
 		"site": "https://blnovels.com",
 		"lang": "Português",
-		"version": "1.0.1",
+		"version": "1.0.2",
 		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/portuguese/blnovels.js",
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/pt-br/blnovels/icon.png"
 	},
@@ -2760,7 +2760,7 @@
 		"name": "Blog do Amon Novels",
 		"site": "https://www.blogdoamonnovels.com",
 		"lang": "Português",
-		"version": "1.0.2",
+		"version": "1.0.3",
 		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/portuguese/blogdoamonnovels.js",
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/pt-br/blogdoamonnovels/icon.png"
 	},
@@ -2769,7 +2769,7 @@
 		"name": "Central Novel",
 		"site": "https://centralnovel.com/",
 		"lang": "Português",
-		"version": "1.2.12",
+		"version": "1.2.13",
 		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/portuguese/CentralNovel[lightnovelwp].js",
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/multisrc/lightnovelwp/centralnovel/icon.png"
 	},
@@ -2796,7 +2796,7 @@
 		"name": "Tsundoku Traduções",
 		"site": "https://tsundoku.com.br",
 		"lang": "Português",
-		"version": "1.0.3",
+		"version": "1.0.4",
 		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/portuguese/tsundoku.js",
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/pt-br/tsundoku/icon.png"
 	},
