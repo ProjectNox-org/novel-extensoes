@@ -5,7 +5,7 @@
     "discord": "https://discord.com/invite/qNAMYUEmGj",
     "catalogUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.dist/plugins.min.json",
     "pluginCount": 393,
-    "sourceCommit": "d6c5ee911549f59f8132243424411bc5e4f80126",
+    "sourceCommit": "d171019c6e4530cb5be652c5b1a46dfae275b98b",
     "shortName": "Nox Novel",
     "protobufUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/index.pb",
     "protobufSchema": "projectnox.novels.catalog.v1",
