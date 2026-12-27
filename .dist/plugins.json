@@ -1721,6 +1721,15 @@
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/onlinereadfreenovel/icon.png"
 	},
 	{
+		"id": "orvreader",
+		"name": "Omniscient Reader's Viewpoint",
+		"site": "https://orv.pages.dev",
+		"lang": "English",
+		"version": "1.0.0",
+		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/orvreader.js",
+		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/orvreader/icon.png"
+	},
+	{
 		"id": "ossantl",
 		"name": "OssanTL",
 		"site": "https://ossantl.my.id/",
@@ -3510,6 +3519,15 @@
 		"version": "1.0.0",
 		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/vietnamese/wetruyen.js",
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/vi/wetruyen/icon.png"
+	},
+	{
+		"id": "fliphtml5",
+		"name": "FlipHTML5 (search by link)",
+		"site": "https://online.fliphtml5.com/",
+		"lang": "Multi",
+		"version": "1.0.0",
+		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/multi/fliphtml5.js",
+		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/multi/fliphtml5/icon.png"
 	},
 	{
 		"id": "komga",
