@@ -2783,6 +2783,15 @@
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/multisrc/lightnovelwp/centralnovel/icon.png"
 	},
 	{
+		"id": "drivedepobre",
+		"name": "Drive de Pobre",
+		"site": "https://drivedepobre.com",
+		"lang": "Português",
+		"version": "1.0.0",
+		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/portuguese/drivedepobre.js",
+		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/pt-br/drivedepobre/icon.png"
+	},
+	{
 		"id": "illusia",
 		"name": "Illusia",
 		"site": "https://illusia.com.br",
