@@ -454,9 +454,9 @@
 		"name": "BoxNovel",
 		"site": "https://novelnice.com/",
 		"lang": "English",
-		"version": "2.5.0",
-		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/BoxNovel[madara].js",
-		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/multisrc/madara/boxnovel/icon.png"
+		"version": "3.0.0",
+		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/boxnovel.js",
+		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/boxnovel/icon.png"
 	},
 	{
 		"id": "brightnovels",
@@ -1306,6 +1306,15 @@
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/multisrc/madara/meownovel/icon.png"
 	},
 	{
+		"id": "misonovel",
+		"name": "MisoNovel",
+		"site": "https://misonovel.com/",
+		"lang": "English",
+		"version": "1.0.0",
+		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/misonovel.js",
+		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/misonovel/icon.png"
+	},
+	{
 		"id": "miumiu",
 		"name": "Miumiu's musings",
 		"site": "https://miumiu596.wordpress.com",
@@ -1542,9 +1551,9 @@
 	{
 		"id": "novelhall",
 		"name": "Novel Hall",
-		"site": "https://novelhall.com/",
+		"site": "https://www.novelhall.com/",
 		"lang": "English",
-		"version": "1.0.4",
+		"version": "1.0.5",
 		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/novelhall.js",
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/en/novelhall/icon.png"
 	},
@@ -1842,7 +1851,7 @@
 		"name": "Ranobes",
 		"site": "https://ranobes.net",
 		"lang": "English",
-		"version": "2.0.4",
+		"version": "2.0.5",
 		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/english/Ranobes[ranobes].js",
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/multisrc/ranobes/ranobes/icon.png"
 	},
@@ -2886,7 +2895,7 @@
 		"name": "HexNovels",
 		"site": "https://hexnovels.me",
 		"lang": "Русский",
-		"version": "1.1.0",
+		"version": "1.1.1",
 		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/russian/hexnovels.js",
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/src/ru/hexnovels/icon.png"
 	},
@@ -2976,7 +2985,7 @@
 		"name": "Ranobes (RU)",
 		"site": "https://ranobes.com",
 		"lang": "Русский",
-		"version": "2.0.4",
+		"version": "2.0.5",
 		"url": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.js/src/plugins/russian/Ranobes(RU)[ranobes].js",
 		"iconUrl": "https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/public/static/multisrc/ranobes/ranobes/icon.png"
 	},
